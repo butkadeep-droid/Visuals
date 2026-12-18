@@ -1,0 +1,1 @@
+window.HEART_CONFIG={SUPABASE_URL:"https://tiecwaelzazrkomhgwbu.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_hqsZuS5VFLBzElEyO9jDVg_zo5YSn85",LAUNCHER_DOWNLOAD_URL:"https://github.com/butkadeep-droid/Visuals/releases/latest",DISCORD_URL:"https://discord.com/"};
