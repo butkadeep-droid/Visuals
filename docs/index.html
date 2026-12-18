@@ -1,1 +1,620 @@
-<!DOCTYPE html> <html lang="ru"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Heart Visuals — Время сиять вместе с Heart</title> <link rel="preconnect" href="https://fonts.googleapis.com" /> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /> <link rel="stylesheet" href="styles.css" /> </head> <body id="top"> <canvas id="snow-canvas"></canvas> <div class="garland-wrap" id="garland-wrap" aria-hidden="true"> <svg class="garland-wire" viewBox="0 0 1440 42" preserveAspectRatio="none"> <path d="M0,4 Q120,34 240,9 Q360,34 480,9 Q600,34 720,9 Q840,34 960,9 Q1080,34 1200,9 Q1320,34 1440,5" fill="none" stroke="rgba(210,200,255,0.22)" stroke-width="1.8" /> </svg> <div class="garland" id="garland"></div> </div> <svg width="0" height="0" style="position:absolute" aria-hidden="true"> <defs> <radialGradient id="bearFur" cx="40%" cy="32%" r="68%"> <stop offset="0%" stop-color="#ffffff" /> <stop offset="55%" stop-color="#e4e9ff" /> <stop offset="100%" stop-color="#8c95c2" /> </radialGradient> <radialGradient id="bearEarIn" cx="50%" cy="50%" r="55%"> <stop offset="0%" stop-color="#ffb6c8" /> <stop offset="100%" stop-color="#d46c8e" /> </radialGradient> <linearGradient id="santaRed" x1="0" y1="0" x2="1" y2="1"> <stop offset="0%" stop-color="#ff6b7b" /> <stop offset="100%" stop-color="#b81d38" /> </linearGradient> <linearGradient id="goldCrown" x1="0" y1="0" x2="0" y2="1"> <stop offset="0%" stop-color="#fde68a" /> <stop offset="55%" stop-color="#f59e0b" /> <stop offset="100%" stop-color="#b45309" /> </linearGradient> <g id="bear-santa"> <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.45)" /> <circle cx="34" cy="40" r="13" fill="url(#bearFur)" /> <circle cx="34" cy="40" r="7" fill="url(#bearEarIn)" /> <circle cx="86" cy="40" r="13" fill="url(#bearFur)" /> <circle cx="86" cy="40" r="7" fill="url(#bearEarIn)" /> <ellipse cx="60" cy="86" rx="30" ry="26" fill="url(#bearFur)" /> <circle cx="60" cy="54" r="28" fill="url(#bearFur)" /> <ellipse cx="60" cy="60" rx="13" ry="10" fill="#f7f9ff" /> <ellipse cx="60" cy="57" rx="5" ry="3.5" fill="#231f38" /> <circle cx="48" cy="50" r="4" fill="#1b172e" /> <circle cx="46.8" cy="48.6" r="1.4" fill="#fff" /> <circle cx="72" cy="50" r="4" fill="#1b172e" /> <circle cx="70.8" cy="48.6" r="1.4" fill="#fff" /> <ellipse cx="41" cy="58" rx="5" ry="2.8" fill="rgba(255,115,145,0.45)" /> <ellipse cx="79" cy="58" rx="5" ry="2.8" fill="rgba(255,115,145,0.45)" /> <ellipse cx="32" cy="84" rx="8.5" ry="13" transform="rotate(18 32 84)" fill="url(#bearFur)" /> <ellipse cx="88" cy="84" rx="8.5" ry="13" transform="rotate(-18 88 84)" fill="url(#bearFur)" /> <path d="M60 95 C60 95 49 88 49 81.5 C49 78 52 75.5 55.2 75.5 C57.3 75.5 59.1 76.7 60 78.3 C60.9 76.7 62.7 75.5 64.8 75.5 C68 75.5 71 78 71 81.5 C71 88 60 95 60 95 Z" fill="var(--accent)" /> <path d="M35 35 C42 12, 72 8, 86 27 L96 34 C90 36, 84 32, 78 33 L36 36 Z" fill="url(#santaRed)" /> <rect x="33" y="31" width="52" height="9" rx="4.5" fill="#ffffff" /> <circle cx="96" cy="34" r="6.5" fill="#ffffff" /> </g> <g id="bear-crown"> <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.45)" /> <circle cx="34" cy="42" r="13" fill="url(#bearFur)" /> <circle cx="34" cy="42" r="7" fill="url(#bearEarIn)" /> <circle cx="86" cy="42" r="13" fill="url(#bearFur)" /> <circle cx="86" cy="42" r="7" fill="url(#bearEarIn)" /> <ellipse cx="60" cy="86" rx="30" ry="26" fill="url(#bearFur)" /> <circle cx="60" cy="56" r="28" fill="url(#bearFur)" /> <ellipse cx="60" cy="62" rx="13" ry="10" fill="#f7f9ff" /> <ellipse cx="60" cy="59" rx="5" ry="3.5" fill="#231f38" /> <circle cx="48" cy="52" r="4" fill="#1b172e" /> <circle cx="46.8" cy="50.6" r="1.4" fill="#fff" /> <circle cx="72" cy="52" r="4" fill="#1b172e" /> <circle cx="70.8" cy="50.6" r="1.4" fill="#fff" /> <ellipse cx="41" cy="60" rx="5" ry="2.8" fill="rgba(255,115,145,0.45)" /> <ellipse cx="79" cy="60" rx="5" ry="2.8" fill="rgba(255,115,145,0.45)" /> <ellipse cx="32" cy="85" rx="8.5" ry="13" transform="rotate(18 32 85)" fill="url(#bearFur)" /> <ellipse cx="88" cy="85" rx="8.5" ry="13" transform="rotate(-18 88 85)" fill="url(#bearFur)" /> <path d="M60 95 C60 95 49 88 49 81.5 C49 78 52 75.5 55.2 75.5 C57.3 75.5 59.1 76.7 60 78.3 C60.9 76.7 62.7 75.5 64.8 75.5 C68 75.5 71 78 71 81.5 C71 88 60 95 60 95 Z" fill="var(--accent)" /> <path d="M40 31 L36 13 L50 22 L60 8 L70 22 L84 13 L80 31 Z" fill="url(#goldCrown)" stroke="#fef3c7" stroke-width="1" /> <circle cx="60" cy="22" r="3" fill="var(--accent)" /> </g> </defs> </svg> <header class="header" id="site-header"> <nav class="nav"> <a href="#top" class="brand"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart" class="brand-logo" /> <span>Heart</span> </a> <div class="nav-links"> <a href="#top"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg> Главная </a> <a href="#preview"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg> Лаунчер </a> <a href="#presets"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 7v10l-8 5-8-5V7l8-5z"/></svg> Темы и пресеты </a> <a href="#plans"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Скачать </a> <a href="#faq"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Ответы на вопросы </a> </div> <div class="nav-actions"> <div class="nav-themes" title="Выбрать зимнюю тему"> <button class="theme-dot active" data-theme="aurora" style="--c:#a78bfa" aria-label="Аврора"></button> <button class="theme-dot" data-theme="coral" style="--c:#ff5f6d" aria-label="Коралл"></button> <button class="theme-dot" data-theme="ice" style="--c:#4cc9f0" aria-label="Лёд"></button> <button class="theme-dot" data-theme="emerald" style="--c:#34d399" aria-label="Изумруд"></button> <button class="theme-dot" data-theme="amber" style="--c:#fbbf24" aria-label="Янтарь"></button> </div> <button id="snow-toggle" class="icon-btn active" title="Новогодний снег"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"/></svg> </button> <button id="nav-auth-btn" class="btn btn-accent btn-sm"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span id="nav-auth-label">Войти</span> </button> </div> </nav> </header> <div id="landing-view"> <main> <section class="hero"> <div class="hero-bg"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="Winter Edition" class="hero-photo" /> <div class="hero-vignette"></div> </div> <div class="hero-content"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart 3D" class="hero-3d-logo" /> <h1> <span>Время сиять</span> <span>вместе с <em>Heart</em></span> </h1> <div class="hero-cta"> <a id="hero-download-btn" class="btn btn-accent btn-md" href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Скачать лаунчер </a> <a href="#preview" class="btn btn-ghost btn-md"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Подробнее </a> </div> </div> <div class="hero-bottom"> <div class="countdown-title">До Нового года</div> <div class="countdown-row"> <div class="cd-unit"><strong id="cd-days">00</strong><span>дн</span></div> <div class="cd-unit"><strong id="cd-hours">00</strong><span>ч</span></div> <div class="cd-unit"><strong id="cd-mins">00</strong><span>мин</span></div> <div class="cd-unit"><strong id="cd-secs">00</strong><span>сек</span></div> </div> <a href="#advent" class="advent-jump"> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg> Адвент-календарь ⌄ </a> </div> </section> <section id="preview" class="section container"> <svg class="floating-island" viewBox="0 0 120 110" aria-hidden="true"> <polygon points="60,64 108,82 60,102 12,82" fill="#4f6d94" /> <polygon points="12,82 60,102 60,88 12,68" fill="#324a6b" /> <polygon points="108,82 60,102 60,88 108,68" fill="#233754" /> <polygon points="60,50 108,68 60,86 12,68" fill="#f1f7ff" /> <polygon points="36,36 62,28 62,56 36,64" fill="#8b5a3c" /> <polygon points="62,28 84,36 84,64 62,56" fill="#633e28" /> <polygon points="60,14 88,36 62,32 34,36" fill="#ffffff" /> <rect x="45" y="42" width="10" height="10" fill="#fde047" /> <polygon points="88,20 78,48 98,48" fill="#166534" /> <polygon points="88,30 75,58 101,58" fill="#15803d" /> <circle cx="88" cy="20" r="3" fill="#fbbf24" /> </svg> <div class="section-heading"> <h2 class="spaced-title">Как выглядит <em>Heart</em></h2> </div> <div class="showcase-wrap"> <div class="showcase-tabs"> <button class="sc-tab active" data-screen="home"> <strong>Главная панель</strong> <span>Точная копия главного экрана Heart: выбор RAM, профиль и кнопка «Играть»</span> </button> <button class="sc-tab" data-screen="builds"> <strong>Сборки 1.21.11</strong> <span>Готовая сборка Winter Visuals на Fabric с автопроверкой файлов</span> </button> <button class="sc-tab" data-screen="mods"> <strong>Моды и консоль</strong> <span>Установка Fabric JAR в один клик и живой журнал событий</span> </button> <button class="sc-tab" data-screen="settings"> <strong>5 тем и настройки</strong> <span>Коралл, Лёд, Аврора, Изумруд, Янтарь, снег и путь к игре C:\Heart</span> </button> </div> <div class="showcase-stage glass-card"> <div class="wpf-window"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="" class="wpf-bg" /> <div class="wpf-tint"></div> <div class="wpf-titlebar"> <div class="wpf-win-brand"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="" /> <span>Heart · Winter Visuals</span> </div> <div class="wpf-win-btns"><span>—</span><span>✕</span></div> </div> <div class="wpf-body"> <div class="wpf-top"> <div class="wpf-sidebar"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="" class="wpf-side-logo" /> <button class="wpf-nav-btn active" data-wpf="home"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg> <span>Главная</span> </button> <button class="wpf-nav-btn" data-wpf="builds"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg> <span>Сборки</span> </button> <button class="wpf-nav-btn" data-wpf="mods"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12.5h-1.5v-3A1.5 1.5 0 0 0 16 8h-3V6.5a2 2 0 1 0-4 0V8H6a1.5 1.5 0 0 0-1.5 1.5v3H6a2 2 0 1 1 0 4H4.5v3A1.5 1.5 0 0 0 6 21h3v-1.5a2 2 0 1 1 4 0V21h3a1.5 1.5 0 0 0 1.5-1.5v-3H19a2 2 0 1 0 0-4z"/></svg> <span>Моды</span> </button> <button class="wpf-nav-btn" data-wpf="resources"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="4 16 9 11 13 15 16 12.5 20 16.5"/></svg> <span>Ресурсы</span> </button> <button class="wpf-nav-btn" data-wpf="settings"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"/></svg> <span>Настройки</span> </button> </div> <div class="wpf-page" id="wpf-screen"></div> </div> <div class="wpf-bottom"> <div class="wpf-ready"> <span class="wpf-ready-dot"></span> <div> <strong>Готово к игре</strong> <small>Сборка настроена и готова к запуску</small> </div> </div> <div class="wpf-bottom-actions"> <span class="wpf-btn-sec">Папка игры</span> <span class="wpf-btn-sec">Управление сборками</span> <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="wpf-btn-play">▶ Играть</a> </div> </div> </div> </div> <p class="showcase-caption" id="showcase-caption"> Настоящий экран лаунчера Heart: всё настроено для мгновенного запуска Minecraft 1.21.11. </p> </div> </div> </section> <section id="presets" class="section container"> <div class="section-heading"> <h2>Почему выбирают <em>Heart</em></h2> </div> <div class="features-top"> <article class="feature-box glass-card"> <div class="servers-showcase"> <div class="srv-emblem srv-hw"><b>HW</b><span>HolyWorld</span></div> <div class="srv-emblem srv-rw"><b>RW</b><span>ReallyWorld</span></div> <div class="srv-emblem srv-ft"><b>FT</b><span>FunTime</span></div> <div class="srv-emblem srv-st"><b>ST</b><span>SpookyTime</span></div> <div class="srv-emblem srv-ds"><b>DS</b><span>DonutSMP</span></div> </div> <h3>Работает на <em>серверах</em></h3> <p>Зимние визуалы и оптимизация FPS настроены под популярные серверы и приватные проекты без конфликтов.</p> </article> <article class="feature-box glass-card"> <h3>Живой <em>Discord RPC</em></h3> <p>Твои друзья видят анимированную карточку Heart, сервер на котором ты играешь и время сессии. Есть вопросы — пиши в комьюнити.</p> <div class="rpc-ticket-mock"> <div class="rpc-head"> <img src="https://raw.githubusercontent.com/butkadeep-droid/Visuals/main/heart_rpc.gif" alt="Heart RPC" /> <div> <strong>Играет в Heart · Winter</strong> <small>play.holyworld.ru · 00:42:18</small> </div> <span class="rpc-live">Онлайн</span> </div> <div class="rpc-msg"> <span>Единый аккаунт с сайта активен</span> <span>1.21.11 Fabric</span> </div> </div> </article> </div> <div class="presets-wide glass-card"> <div class="presets-info"> <h3>Темы и <em>пресеты</em></h3> <p>5 фирменных зимних палитр и готовые настройки визуалов: кликай по любой теме прямо здесь, чтобы примерить её на сайте и в лаунчере.</p> <span class="presets-tag">★ Встроено в лаунчер</span> </div> <div class="presets-wall"> <button class="preset-tile active" data-theme="aurora"> <strong><i style="background:#a78bfa"></i>Аврора</strong> <span>Сияние · Встроена</span> </button> <button class="preset-tile" data-theme="coral"> <strong><i style="background:#ff5f6d"></i>Коралл</strong> <span>Зима · Встроена</span> </button> <button class="preset-tile" data-theme="ice"> <strong><i style="background:#4cc9f0"></i>Лёд</strong> <span>Мороз · Встроена</span> </button> <button class="preset-tile" data-theme="emerald"> <strong><i style="background:#34d399"></i>Изумруд</strong> <span>Ёлка · Встроена</span> </button> <button class="preset-tile" data-theme="amber"> <strong><i style="background:#fbbf24"></i>Янтарь</strong> <span>Уют · Встроена</span> </button> <button class="preset-tile" data-theme="aurora"> <strong><i style="background:#c084fc"></i>Winter HUD</strong> <span>Пресет · Бесплатно</span> </button> </div> <div class="preset-featured"> <div class="preset-shot"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="Winter Visuals" /> </div> <div class="preset-meta"> <div> <strong>Winter Visuals</strong> <small>1.21.11 · Fabric · by butka</small> </div> <span class="preset-rate">★ 5.0</span> </div> <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-sm">Скачать сборку (.exe)</a> <div class="preset-review"> <b>sene4kin</b> · «Лучший зимний визуал, FPS летит» </div> </div> </div> </section> <section id="advent" class="section container"> <div class="section-heading"> <h2>Адвент-<em>календарь</em></h2> <p>С 20 по 31 декабря открывай по одной ячейке в день — внутри новогодние бонусы, секреты и пасхалки Heart.</p> </div> <div class="advent-grid"> <div class="advent-cells glass-card" id="advent-cells"></div> <div class="advent-detail glass-card"> <div class="lantern-box"> <svg width="110" height="126" viewBox="0 0 110 126" aria-hidden="true"> <ellipse cx="55" cy="116" rx="34" ry="7" fill="rgba(0,0,0,0.5)" /> <path d="M44 16 Q55 6 66 16" fill="none" stroke="#eab308" stroke-width="3.5" /> <polygon points="32,36 78,36 67,20 43,20" fill="#b45309" stroke="#fbbf24" stroke-width="1.5" /> <path d="M31 36 Q42 28 55 34 Q68 27 79 36 Z" fill="#ffffff" /> <rect x="33" y="36" width="44" height="62" rx="4" fill="rgba(255,230,150,0.18)" stroke="#d97706" stroke-width="3" /> <line x1="55" y1="36" x2="55" y2="98" stroke="#b45309" stroke-width="2" /> <rect x="49" y="68" width="12" height="26" rx="2" fill="#fef3c7" /> <path d="M55 48 C59 54 60 62 55 66 C50 62 51 54 55 48 Z" fill="#f59e0b" /> <circle cx="55" cy="59" r="3" fill="#fffbeb" /> <rect x="28" y="98" width="54" height="10" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1.5" /> <circle cx="69" cy="24" r="4" fill="#ef4444" /> <circle cx="75" cy="27" r="3.5" fill="#dc2626" /> </svg> </div> <h3 id="advent-day-title">Подарок дня · 20 декабря</h3> <p id="advent-day-desc">Выбери любую ячейку слева, чтобы открыть праздничный сюрприз и поздравление от команды Heart.</p> <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-full">Забрать сборку Heart</a> </div> </div> </section> <section id="plans" class="section container"> <div class="section-heading"> <h2>Выбери свой <em>доступ</em></h2> <p>Регистрация занимает 10 секунд, а сам лаунчер качается напрямую в один клик.</p> </div> <div class="plans-grid"> <article class="plan-card glass-card"> <div class="mascot-stage"> <svg width="120" height="118" viewBox="0 0 120 118"><use href="#bear-santa" /></svg> </div> <h3>Аккаунт</h3> <div class="plan-price">Бесплатно</div> <p class="plan-desc">Единый профиль для сайта и лаунчера Heart, выбор RAM и сохранение настроек.</p> <button class="btn btn-accent open-auth" data-mode="register">Создать аккаунт</button> </article> <article class="plan-card featured glass-card"> <div class="mascot-stage"> <svg width="210" height="122" viewBox="0 0 210 122"> <g transform="translate(0,14) scale(0.76)"><use href="#bear-santa" /></g> <g transform="translate(118,14) scale(0.76)"><use href="#bear-santa" /></g> <g transform="translate(45,0) scale(1)"><use href="#bear-santa" /></g> </svg> </div> <h3>Winter Visuals</h3> <div class="plan-price">Основная <small>1.21.11</small></div> <p class="plan-desc">Полная зимняя сборка на Fabric, 5 тем оформления, живой Discord RPC и автообновления.</p> <a class="btn btn-accent" href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe">Скачать лаунчер (.exe)</a> </article> <article class="plan-card glass-card"> <div class="mascot-stage"> <svg width="120" height="118" viewBox="0 0 120 118"><use href="#bear-crown" /></svg> </div> <h3>Beta &amp; Обновления</h3> <div class="plan-price">Скоро <small>Winter 2027</small></div> <p class="plan-desc">Ранние визуальные пресеты, новые новогодние эффекты и облачная синхронизация тем.</p> <button class="btn btn-accent open-auth" data-mode="login">Войти в кабинет</button> </article> </div> </section> <section id="faq" class="section container"> <div class="section-heading"> <h2>Ответы на <em>вопросы</em></h2> </div> <div class="faq-grid"> <div class="faq-item glass-card"> <button class="faq-q"><span>Как войти в лаунчер после регистрации на сайте?</span><span class="faq-plus">+</span></button> <div class="faq-a">Нажми «Войти» вверху, создай аккаунт (никнейм, почту и пароль), скачай Heart-Winter-Visuals.exe и введи те же данные в окне входа лаунчера.</div> </div> <div class="faq-item glass-card"> <button class="faq-q"><span>На каких серверах работает сборка?</span><span class="faq-plus">+</span></button> <div class="faq-a">HolyWorld, ReallyWorld, FunTime, SpookyTime, DonutSMP и приватные серверы Minecraft 1.21.11 без конфликтов.</div> </div> <div class="faq-item glass-card"> <button class="faq-q"><span>Нужно ли отдельно ставить Java 21 или Fabric?</span><span class="faq-plus">+</span></button> <div class="faq-a">Нет. При первом запуске лаунчер автоматически скачает и настроит нужную Java 21 x64, клиент 1.21.11 и Fabric Loader в папку C:\Heart.</div> </div> <div class="faq-item glass-card"> <button class="faq-q"><span>Как обновляются визуалы и сам лаунчер?</span><span class="faq-plus">+</span></button> <div class="faq-a">При каждом запуске по кнопке «Играть» лаунчер сам проверяет свежую версию мода и подгружает обновление без лишних действий.</div> </div> <div class="faq-item glass-card"> <button class="faq-q"><span>Работает ли статус в Discord у всех игроков?</span><span class="faq-plus">+</span></button> <div class="faq-a">Да. Когда открыт Discord, друзья видят анимированную карточку Heart, сервер на котором ты играешь и таймер сессии.</div> </div> <div class="faq-item glass-card"> <button class="faq-q"><span>Можно ли менять тему и объём памяти?</span><span class="faq-plus">+</span></button> <div class="faq-a">Да. В лаунчере на главной и в настройках есть плавный ползунок RAM и 5 цветовых тем: Коралл, Лёд, Аврора, Изумруд и Янтарь.</div> </div> </div> </section> <section class="section container" style="padding-top: 24px; padding-bottom: 18px;"> <div class="cta-banner"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="" /> <div class="cta-banner-shade"></div> <div class="cta-banner-inner"> <h2>Готов сиять зимой?<br /><em>Забирай Heart</em></h2> <p>Скачай лаунчер в один клик и заходи в игру уже сегодня.</p> <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-lg">Скачать лаунчер (.exe)</a> </div> </div> <div class="train-track" aria-hidden="true"> <svg class="train-runner" width="230" height="46" viewBox="0 0 230 46"> <rect x="4" y="20" width="48" height="16" rx="4" fill="#312e58" stroke="var(--accent)" stroke-width="1.3" /> <rect x="10" y="9" width="14" height="11" rx="2" fill="#ff5f6d" /> <rect x="28" y="11" width="16" height="9" rx="2" fill="#4cc9f0" /> <circle cx="15" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" /> <circle cx="40" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" /> <line x1="52" y1="30" x2="62" y2="30" stroke="#9b97b8" stroke-width="2" /> <rect x="62" y="20" width="52" height="16" rx="4" fill="#312e58" stroke="var(--accent)" stroke-width="1.3" /> <rect x="68" y="10" width="15" height="10" rx="2" fill="#fbbf24" /> <polygon points="98,4 88,20 108,20" fill="#34d399" /> <circle cx="74" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" /> <circle cx="101" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" /> <line x1="114" y1="30" x2="124" y2="30" stroke="#9b97b8" stroke-width="2" /> <rect x="124" y="14" width="32" height="22" rx="4" fill="var(--accent-deep)" /> <rect x="152" y="18" width="50" height="18" rx="4" fill="var(--accent)" /> <rect x="184" y="7" width="11" height="12" rx="2" fill="#1e1b38" /> <circle cx="176" cy="4" r="3" fill="rgba(255,255,255,0.55)" /> <circle cx="164" cy="3" r="4" fill="rgba(255,255,255,0.35)" /> <polygon points="202,24 214,36 202,36" fill="#fbbf24" /> <rect x="131" y="18" width="12" height="9" rx="2" fill="#fde68a" /> <circle cx="137" cy="39" r="6" fill="#1e1b38" stroke="#fde68a" stroke-width="1.8" /> <circle cx="164" cy="39" r="5.5" fill="#1e1b38" stroke="#fde68a" stroke-width="1.6" /> <circle cx="188" cy="39" r="5.5" fill="#1e1b38" stroke="#fde68a" stroke-width="1.6" /> </svg> </div> </section> </main> <footer class="footer container"> <div class="footer-top"> <a href="#top" class="brand"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart" class="brand-logo" /> <span>Heart Visuals</span> </a> <div class="footer-links"> <a href="#top">Главная</a> <a href="#preview">Лаунчер</a> <a href="#presets">Темы</a> <a href="#faq">FAQ</a> <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe">Скачать .EXE</a> </div> </div> <div class="footer-bottom"> <span>Твоя визуальная сборка для спокойных зимних вечеров</span> <span>© 2026 Heart Visuals · Minecraft 1.21.11</span> </div> </footer> </div> <section id="auth-screen" class="auth-screen hidden"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="" class="auth-bg-img" /> <div class="auth-bg-shade"></div> <div class="auth-wrap"> <h2 class="auth-slogan">Время <em>сиять</em></h2> <div class="auth-card"> <div class="auth-card-top"> <span class="brand"> <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart" class="brand-logo" /> <span>Heart</span> </span> <button id="auth-back-btn" class="auth-back">← Назад</button> </div> <div id="auth-forms-view"> <form id="login-form" class="auth-form"> <h1>С возвращением</h1> <p class="auth-sub">Войди, чтобы скачивать лаунчер и управлять профилем</p> <label class="field-label">Логин</label> <div class="input-box"> <span class="input-ico"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> </span> <input type="text" id="login-ident" placeholder="Ник или почта" required /> </div> <div class="field-head"> <label class="field-label">Пароль</label> <a href="#faq" id="forgot-link" class="forgot-link">Забыли пароль?</a> </div> <div class="input-box"> <span class="input-ico"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> </span> <input type="password" id="login-pass" placeholder="••••••••" required /> <button type="button" class="eye-btn" data-toggle="login-pass" aria-label="Показать пароль"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> </button> </div> <div id="login-error" class="form-error hidden"></div> <button type="submit" class="btn btn-accent btn-full">Войти</button> <p class="auth-switch">Нет аккаунта? <button type="button" id="to-register-btn">Регистрация</button></p> </form> <form id="register-form" class="auth-form hidden"> <h1>Создать аккаунт</h1> <p class="auth-sub">Пара полей — и можно заходить в игру через лаунчер Heart</p> <label class="field-label">Ник</label> <div class="input-box"> <span class="input-ico"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> </span> <input type="text" id="reg-username" placeholder="Ник" minlength="3" maxlength="16" required /> </div> <label class="field-label">Почта</label> <div class="input-box"> <span class="input-ico"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg> </span> <input type="email" id="reg-email" placeholder="mail@example.com" required /> </div> <label class="field-label">Пароль</label> <div class="input-box"> <span class="input-ico"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> </span> <input type="password" id="reg-pass" placeholder="••••••••" minlength="6" required /> <button type="button" class="eye-btn" data-toggle="reg-pass" aria-label="Показать пароль"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> </button> </div> <div id="reg-error" class="form-error hidden"></div> <button type="submit" class="btn btn-accent btn-full">Зарегистрироваться</button> <p class="auth-switch">Уже есть аккаунт? <button type="button" id="to-login-btn">Войти</button></p> </form> </div> <div id="profile-view" class="hidden"> <div class="profile-head"> <img src="https://raw.githubusercontent.com/butkadeep-droid/Visuals/main/steve_rpc.png" alt="Avatar" class="profile-avatar" /> <div> <h3 id="prof-username">Игрок</h3> <span id="prof-email" class="profile-email">user@example.com</span> </div> <span class="profile-badge">Активен</span> </div> <div class="profile-stats"> <div class="stat-box"><span>Версия</span><strong>1.21.11 Fabric</strong></div> <div class="stat-box"><span>Профиль</span><strong id="prof-plan">Winter Visuals</strong></div> </div> <div class="profile-actions"> <a id="prof-download-link" href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-full">Скачать лаунчер (.exe)</a> <button id="logout-btn" class="btn btn-ghost btn-full">Выйти из аккаунта</button> </div> </div> </div> <p class="auth-quote"> «Лучший зимний визуал, FPS вообще не проседает» <span>butka</span> </p> </div> </section> <script src="config.js"></script> <script src="app.js"></script> </body> </html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Visuals — Время сиять вместе с Heart</title>
+    <link rel="icon" type="image/webp" href="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" />
+    <link rel="apple-touch-icon" href="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="garland-wrap" id="garland-wrap" aria-hidden="true">
+        <svg class="garland-wire" viewBox="0 0 1440 42" preserveAspectRatio="none">
+            <path d="M0,4 Q120,34 240,9 Q360,34 480,9 Q600,34 720,9 Q840,34 960,9 Q1080,34 1200,9 Q1320,34 1440,5" fill="none" stroke="rgba(210,200,255,0.22)" stroke-width="1.8" />
+        </svg>
+        <div class="garland" id="garland"></div>
+    </div>
+
+    <header class="header" id="site-header">
+        <nav class="nav">
+            <a href="#top" class="brand">
+                <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart" class="brand-logo" />
+                <span>Heart</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#top">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+                    Главная
+                </a>
+                <a href="#preview">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                    Лаунчер
+                </a>
+                <a href="#presets">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 7v10l-8 5-8-5V7l8-5z"/></svg>
+                    Темы и пресеты
+                </a>
+                <a href="#plans">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Тарифы
+                </a>
+                <a href="#faq">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Ответы на вопросы
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="nav-themes" title="Выбрать зимнюю тему">
+                    <button class="theme-dot active" data-theme="aurora" style="--c:#a78bfa" aria-label="Аврора"></button>
+                    <button class="theme-dot" data-theme="coral" style="--c:#ff5f6d" aria-label="Коралл"></button>
+                    <button class="theme-dot" data-theme="ice" style="--c:#4cc9f0" aria-label="Лёд"></button>
+                    <button class="theme-dot" data-theme="emerald" style="--c:#34d399" aria-label="Изумруд"></button>
+                    <button class="theme-dot" data-theme="amber" style="--c:#fbbf24" aria-label="Янтарь"></button>
+                </div>
+                <button id="snow-toggle" class="icon-btn active" title="Новогодний снег">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"/></svg>
+                </button>
+                <button id="nav-auth-btn" class="btn btn-accent btn-sm">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span id="nav-auth-label">Войти</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="landing-view">
+        <main>
+            <section class="hero">
+                <div class="hero-bg">
+                    <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="Winter Edition" class="hero-photo" />
+                    <div class="hero-vignette"></div>
+                </div>
+
+                <div class="hero-content">
+                    <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart 3D" class="hero-3d-logo" />
+                    <h1>
+                        <span>Время сиять</span>
+                        <span>вместе с <em>Heart</em></span>
+                    </h1>
+                    <div class="hero-cta">
+                        <a id="hero-download-btn" class="btn btn-accent btn-md" href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Скачать лаунчер
+                        </a>
+                        <a href="#plans" class="btn btn-ghost btn-md">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            Тарифы
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+                    <div class="countdown-title">До Нового года</div>
+                    <div class="countdown-row">
+                        <div class="cd-unit"><strong id="cd-days">00</strong><span>дн</span></div>
+                        <div class="cd-unit"><strong id="cd-hours">00</strong><span>ч</span></div>
+                        <div class="cd-unit"><strong id="cd-mins">00</strong><span>мин</span></div>
+                        <div class="cd-unit"><strong id="cd-secs">00</strong><span>сек</span></div>
+                    </div>
+                    <a href="#advent" class="advent-jump">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>
+                        Адвент-календарь ⌄
+                    </a>
+                </div>
+            </section>
+
+            <section id="preview" class="section container">
+                <svg class="floating-island" viewBox="0 0 120 110" aria-hidden="true">
+                    <polygon points="60,64 108,82 60,102 12,82" fill="#4f6d94" />
+                    <polygon points="12,82 60,102 60,88 12,68" fill="#324a6b" />
+                    <polygon points="108,82 60,102 60,88 108,68" fill="#233754" />
+                    <polygon points="60,50 108,68 60,86 12,68" fill="#f1f7ff" />
+                    <polygon points="36,36 62,28 62,56 36,64" fill="#8b5a3c" />
+                    <polygon points="62,28 84,36 84,64 62,56" fill="#633e28" />
+                    <polygon points="60,14 88,36 62,32 34,36" fill="#ffffff" />
+                    <rect x="45" y="42" width="10" height="10" fill="#fde047" />
+                    <polygon points="88,20 78,48 98,48" fill="#166534" />
+                    <polygon points="88,30 75,58 101,58" fill="#15803d" />
+                    <circle cx="88" cy="20" r="3" fill="#fbbf24" />
+                </svg>
+
+                <div class="section-heading">
+                    <h2 class="spaced-title">Как выглядит <em>Heart</em></h2>
+                </div>
+
+                <div class="showcase-wrap">
+                    <div class="showcase-tabs">
+                        <button class="sc-tab active" data-screen="home">
+                            <strong>Главная панель</strong>
+                            <span>Точная копия главного экрана Heart: выбор RAM, профиль и кнопка «Играть»</span>
+                        </button>
+                        <button class="sc-tab" data-screen="builds">
+                            <strong>Сборки 1.21.11</strong>
+                            <span>Готовая сборка Winter Visuals на Fabric с автопроверкой файлов</span>
+                        </button>
+                        <button class="sc-tab" data-screen="mods">
+                            <strong>Моды и консоль</strong>
+                            <span>Установка Fabric JAR в один клик и живой журнал событий</span>
+                        </button>
+                        <button class="sc-tab" data-screen="settings">
+                            <strong>5 тем и настройки</strong>
+                            <span>Коралл, Лёд, Аврора, Изумруд, Янтарь, снег и путь к игре C:\Heart</span>
+                        </button>
+                    </div>
+
+                    <div class="showcase-stage glass-card">
+                        <div class="wpf-window">
+                            <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="" class="wpf-bg" />
+                            <div class="wpf-tint"></div>
+                            <div class="wpf-titlebar">
+                                <div class="wpf-win-brand">
+                                    <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="" />
+                                    <span>Heart · Winter Visuals</span>
+                                </div>
+                                <div class="wpf-win-btns"><span>—</span><span>✕</span></div>
+                            </div>
+
+                            <div class="wpf-body">
+                                <div class="wpf-top">
+                                    <div class="wpf-sidebar">
+                                        <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="" class="wpf-side-logo" />
+                                        <button class="wpf-nav-btn active" data-wpf="home">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+                                            <span>Главная</span>
+                                        </button>
+                                        <button class="wpf-nav-btn" data-wpf="builds">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg>
+                                            <span>Сборки</span>
+                                        </button>
+                                        <button class="wpf-nav-btn" data-wpf="mods">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12.5h-1.5v-3A1.5 1.5 0 0 0 16 8h-3V6.5a2 2 0 1 0-4 0V8H6a1.5 1.5 0 0 0-1.5 1.5v3H6a2 2 0 1 1 0 4H4.5v3A1.5 1.5 0 0 0 6 21h3v-1.5a2 2 0 1 1 4 0V21h3a1.5 1.5 0 0 0 1.5-1.5v-3H19a2 2 0 1 0 0-4z"/></svg>
+                                            <span>Моды</span>
+                                        </button>
+                                        <button class="wpf-nav-btn" data-wpf="resources">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="4 16 9 11 13 15 16 12.5 20 16.5"/></svg>
+                                            <span>Ресурсы</span>
+                                        </button>
+                                        <button class="wpf-nav-btn" data-wpf="settings">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"/></svg>
+                                            <span>Настройки</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="wpf-page" id="wpf-screen"></div>
+                                </div>
+
+                                <div class="wpf-bottom">
+                                    <div class="wpf-ready">
+                                        <span class="wpf-ready-dot"></span>
+                                        <div>
+                                            <strong>Готово к игре</strong>
+                                            <small>Сборка настроена и готова к запуску</small>
+                                        </div>
+                                    </div>
+                                    <div class="wpf-bottom-actions">
+                                        <span class="wpf-btn-sec">Папка игры</span>
+                                        <span class="wpf-btn-sec">Управление сборками</span>
+                                        <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="wpf-btn-play">▶ Играть</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="showcase-caption" id="showcase-caption">
+                            Настоящий экран лаунчера Heart: всё настроено для мгновенного запуска Minecraft 1.21.11.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="presets" class="section container">
+                <div class="section-heading">
+                    <h2>Почему выбирают <em>Heart</em></h2>
+                </div>
+
+                <div class="features-top">
+                    <article class="feature-box glass-card">
+                        <div class="servers-showcase">
+                            <div class="srv-emblem srv-hw"><b>HW</b><span>HolyWorld</span></div>
+                            <div class="srv-emblem srv-rw"><b>RW</b><span>ReallyWorld</span></div>
+                            <div class="srv-emblem srv-ft"><b>FT</b><span>FunTime</span></div>
+                            <div class="srv-emblem srv-st"><b>ST</b><span>SpookyTime</span></div>
+                            <div class="srv-emblem srv-ds"><b>DS</b><span>DonutSMP</span></div>
+                        </div>
+                        <h3>Работает на <em>серверах</em></h3>
+                        <p>Зимние визуалы и оптимизация FPS настроены под популярные серверы и приватные проекты без конфликтов.</p>
+                    </article>
+
+                    <article class="feature-box glass-card">
+                        <h3>Живой <em>Discord RPC</em></h3>
+                        <p>Твои друзья видят анимированную карточку Heart, сервер на котором ты играешь и время сессии. Есть вопросы — пиши в комьюнити.</p>
+                        <div class="rpc-ticket-mock">
+                            <div class="rpc-head">
+                                <img src="https://raw.githubusercontent.com/butkadeep-droid/Visuals/main/heart_rpc.gif" alt="Heart RPC" />
+                                <div>
+                                    <strong>Играет в Heart · Winter</strong>
+                                    <small>play.holyworld.ru · 00:42:18</small>
+                                </div>
+                                <span class="rpc-live">Онлайн</span>
+                            </div>
+                            <div class="rpc-msg">
+                                <span>Единый аккаунт с сайта активен</span>
+                                <span>1.21.11 Fabric</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="presets-wide glass-card">
+                    <div class="presets-info">
+                        <h3>Темы и <em>пресеты</em></h3>
+                        <p>5 фирменных зимних палитр и готовые настройки визуалов: кликай по любой теме прямо здесь, чтобы примерить её на сайте и в лаунчере.</p>
+                        <span class="presets-tag">★ Встроено в лаунчер</span>
+                    </div>
+
+                    <div class="presets-wall">
+                        <button class="preset-tile active" data-theme="aurora">
+                            <strong><i style="background:#a78bfa"></i>Аврора</strong>
+                            <span>Сияние · Встроена</span>
+                        </button>
+                        <button class="preset-tile" data-theme="coral">
+                            <strong><i style="background:#ff5f6d"></i>Коралл</strong>
+                            <span>Зима · Встроена</span>
+                        </button>
+                        <button class="preset-tile" data-theme="ice">
+                            <strong><i style="background:#4cc9f0"></i>Лёд</strong>
+                            <span>Мороз · Встроена</span>
+                        </button>
+                        <button class="preset-tile" data-theme="emerald">
+                            <strong><i style="background:#34d399"></i>Изумруд</strong>
+                            <span>Ёлка · Встроена</span>
+                        </button>
+                        <button class="preset-tile" data-theme="amber">
+                            <strong><i style="background:#fbbf24"></i>Янтарь</strong>
+                            <span>Уют · Встроена</span>
+                        </button>
+                        <button class="preset-tile" data-theme="aurora">
+                            <strong><i style="background:#c084fc"></i>Winter HUD</strong>
+                            <span>Пресет · Бесплатно</span>
+                        </button>
+                    </div>
+
+                    <div class="preset-featured">
+                        <div class="preset-shot">
+                            <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="Winter Visuals" />
+                        </div>
+                        <div class="preset-meta">
+                            <div>
+                                <strong>Winter Visuals</strong>
+                                <small>1.21.11 · Fabric · by butka</small>
+                            </div>
+                            <span class="preset-rate">★ 5.0</span>
+                        </div>
+                        <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-sm">Скачать сборку (.exe)</a>
+                        <div class="preset-review">
+                            <b>sene4kin</b> · «Лучший зимний визуал, FPS летит»
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="advent" class="section container">
+                <div class="section-heading">
+                    <h2>Адвент-<em>календарь</em></h2>
+                    <p>С 20 по 31 декабря открывай по одной ячейке в день — внутри новогодние бонусы, секреты и пасхалки Heart.</p>
+                </div>
+
+                <div class="advent-grid">
+                    <div class="advent-cells glass-card" id="advent-cells"></div>
+
+                    <div class="advent-detail glass-card">
+                        <div class="lantern-box">
+                            <svg width="110" height="126" viewBox="0 0 110 126" aria-hidden="true">
+                                <ellipse cx="55" cy="116" rx="34" ry="7" fill="rgba(0,0,0,0.5)" />
+                                <path d="M44 16 Q55 6 66 16" fill="none" stroke="#eab308" stroke-width="3.5" />
+                                <polygon points="32,36 78,36 67,20 43,20" fill="#b45309" stroke="#fbbf24" stroke-width="1.5" />
+                                <path d="M31 36 Q42 28 55 34 Q68 27 79 36 Z" fill="#ffffff" />
+                                <rect x="33" y="36" width="44" height="62" rx="4" fill="rgba(255,230,150,0.18)" stroke="#d97706" stroke-width="3" />
+                                <line x1="55" y1="36" x2="55" y2="98" stroke="#b45309" stroke-width="2" />
+                                <rect x="49" y="68" width="12" height="26" rx="2" fill="#fef3c7" />
+                                <path d="M55 48 C59 54 60 62 55 66 C50 62 51 54 55 48 Z" fill="#f59e0b" />
+                                <circle cx="55" cy="59" r="3" fill="#fffbeb" />
+                                <rect x="28" y="98" width="54" height="10" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1.5" />
+                                <circle cx="69" cy="24" r="4" fill="#ef4444" />
+                                <circle cx="75" cy="27" r="3.5" fill="#dc2626" />
+                            </svg>
+                        </div>
+                        <h3 id="advent-day-title">Подарок дня · 20 декабря</h3>
+                        <p id="advent-day-desc">Выбери любую ячейку слева, чтобы открыть праздничный сюрприз и поздравление от команды Heart.</p>
+                        <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-full">Забрать сборку Heart</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="plans" class="section container">
+                <div class="section-heading">
+                    <h2>Выбери свой <em>доступ</em></h2>
+                    <p>Оформление и моментальная выдача ключа происходят безопасно через FunPay.</p>
+                </div>
+
+                <div class="plans-grid">
+                    <article class="plan-card glass-card">
+                        <div class="plan-top">
+                            <span class="plan-term">30 дней</span>
+                        </div>
+                        <h3>Старт</h3>
+                        <div class="plan-price">300 <span>₽</span></div>
+                        <ul class="plan-perks">
+                            <li>Полный доступ на 1 месяц</li>
+                            <li>Все 5 зимних тем</li>
+                            <li>Автообновления сборки</li>
+                        </ul>
+                        <a class="btn btn-ghost" href="https://funpay.com/users/22315063/" target="_blank" rel="noopener noreferrer">Купить на FunPay</a>
+                    </article>
+
+                    <article class="plan-card popular glass-card">
+                        <div class="plan-top">
+                            <span class="plan-term">180 дней</span>
+                            <span class="plan-badge">Популярный</span>
+                        </div>
+                        <h3>Сезон</h3>
+                        <div class="plan-price">450 <span>₽</span></div>
+                        <ul class="plan-perks">
+                            <li>Доступ на полгода (6 мес.)</li>
+                            <li>Все 5 зимних тем + RPC</li>
+                            <li>Приоритетная поддержка</li>
+                        </ul>
+                        <a class="btn btn-accent" href="https://funpay.com/users/22315063/" target="_blank" rel="noopener noreferrer">Купить на FunPay</a>
+                    </article>
+
+                    <article class="plan-card glass-card">
+                        <div class="plan-top">
+                            <span class="plan-term">360 дней</span>
+                        </div>
+                        <h3>Год</h3>
+                        <div class="plan-price">550 <span>₽</span></div>
+                        <ul class="plan-perks">
+                            <li>Доступ на целый год</li>
+                            <li>Все будущие обновления</li>
+                            <li>Ранний доступ к пресетам</li>
+                        </ul>
+                        <a class="btn btn-ghost" href="https://funpay.com/users/22315063/" target="_blank" rel="noopener noreferrer">Купить на FunPay</a>
+                    </article>
+
+                    <article class="plan-card featured glass-card">
+                        <div class="plan-top">
+                            <span class="plan-term">Навсегда</span>
+                            <span class="plan-badge badge-gold">Выгодно</span>
+                        </div>
+                        <h3>Lifetime</h3>
+                        <div class="plan-price">600 <span>₽</span></div>
+                        <ul class="plan-perks">
+                            <li>Безлимитный доступ навсегда</li>
+                            <li>Все обновления и бета-версии</li>
+                            <li>Эксклюзивный статус</li>
+                        </ul>
+                        <a class="btn btn-accent" href="https://funpay.com/users/22315063/" target="_blank" rel="noopener noreferrer">Купить на FunPay</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="faq" class="section container">
+                <div class="section-heading">
+                    <h2>Ответы на <em>вопросы</em></h2>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-item glass-card">
+                        <button class="faq-q"><span>Как войти в лаунчер после регистрации на сайте?</span><span class="faq-plus">+</span></button>
+                        <div class="faq-a">Нажми «Войти» вверху, создай аккаунт (никнейм, почта и пароль), скачай Heart-Winter-Visuals.exe и введи те же данные в окне входа лаунчера.</div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <button class="faq-q"><span>На каких серверах работает сборка?</span><span class="faq-plus">+</span></button>
+                        <div class="faq-a">HolyWorld, ReallyWorld, FunTime, SpookyTime, DonutSMP и приватные серверы Minecraft 1.21.11 без конфликтов.</div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <button class="faq-q"><span>Нужно ли отдельно ставить Java 21 или Fabric?</span><span class="faq-plus">+</span></button>
+                        <div class="faq-a">Нет. При первом запуске лаунчер автоматически скачает и настроит нужную Java 21 x64, клиент 1.21.11 и Fabric Loader в папку C:\Heart.</div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <button class="faq-q"><span>Как обновляются визуалы и сам лаунчер?</span><span class="faq-plus">+</span></button>
+                        <div class="faq-a">При каждом запуске по кнопке «Играть» лаунчер сам проверяет свежую версию мода и подгружает обновление без лишних действий.</div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <button class="faq-q"><span>Работает ли статус в Discord у всех игроков?</span><span class="faq-plus">+</span></button>
+                        <div class="faq-a">Да. Когда открыт Discord, друзья видят анимированную карточку Heart, сервер на котором ты играешь и таймер сессии.</div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <button class="faq-q"><span>Можно ли менять тему и объём памяти?</span><span class="faq-plus">+</span></button>
+                        <div class="faq-a">Да. В лаунчере на главной и в настройках есть плавный ползунок RAM и 5 цветовых тем: Коралл, Лёд, Аврора, Изумруд и Янтарь.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container" style="padding-top: 24px; padding-bottom: 18px;">
+                <div class="cta-banner">
+                    <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="" />
+                    <div class="cta-banner-shade"></div>
+                    <div class="cta-banner-inner">
+                        <h2>Готов сиять зимой?<br /><em>Забирай Heart</em></h2>
+                        <p>Скачай лаунчер в один клик и заходи в игру уже сегодня.</p>
+                        <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-lg">Скачать лаунчер (.exe)</a>
+                    </div>
+                </div>
+
+                <div class="train-track" aria-hidden="true">
+                    <svg class="train-runner" width="230" height="46" viewBox="0 0 230 46">
+                        <rect x="4" y="20" width="48" height="16" rx="4" fill="#312e58" stroke="var(--accent)" stroke-width="1.3" />
+                        <rect x="10" y="9" width="14" height="11" rx="2" fill="#ff5f6d" />
+                        <rect x="28" y="11" width="16" height="9" rx="2" fill="#4cc9f0" />
+                        <circle cx="15" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" />
+                        <circle cx="40" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" />
+                        <line x1="52" y1="30" x2="62" y2="30" stroke="#9b97b8" stroke-width="2" />
+                        <rect x="62" y="20" width="52" height="16" rx="4" fill="#312e58" stroke="var(--accent)" stroke-width="1.3" />
+                        <rect x="68" y="10" width="15" height="10" rx="2" fill="#fbbf24" />
+                        <polygon points="98,4 88,20 108,20" fill="#34d399" />
+                        <circle cx="74" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" />
+                        <circle cx="101" cy="39" r="5" fill="#1e1b38" stroke="#9b97b8" stroke-width="1.5" />
+                        <line x1="114" y1="30" x2="124" y2="30" stroke="#9b97b8" stroke-width="2" />
+                        <rect x="124" y="14" width="32" height="22" rx="4" fill="var(--accent-deep)" />
+                        <rect x="152" y="18" width="50" height="18" rx="4" fill="var(--accent)" />
+                        <rect x="184" y="7" width="11" height="12" rx="2" fill="#1e1b38" />
+                        <circle cx="176" cy="4" r="3" fill="rgba(255,255,255,0.55)" />
+                        <circle cx="164" cy="3" r="4" fill="rgba(255,255,255,0.35)" />
+                        <polygon points="202,24 214,36 202,36" fill="#fbbf24" />
+                        <rect x="131" y="18" width="12" height="9" rx="2" fill="#fde68a" />
+                        <circle cx="137" cy="39" r="6" fill="#1e1b38" stroke="#fde68a" stroke-width="1.8" />
+                        <circle cx="164" cy="39" r="5.5" fill="#1e1b38" stroke="#fde68a" stroke-width="1.6" />
+                        <circle cx="188" cy="39" r="5.5" fill="#1e1b38" stroke="#fde68a" stroke-width="1.6" />
+                    </svg>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer container">
+            <div class="footer-top">
+                <a href="#top" class="brand">
+                    <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart" class="brand-logo" />
+                    <span>Heart Visuals</span>
+                </a>
+                <div class="footer-links">
+                    <a href="#top">Главная</a>
+                    <a href="#preview">Лаунчер</a>
+                    <a href="#presets">Темы</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe">Скачать .EXE</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Твоя визуальная сборка для спокойных зимних вечеров</span>
+                <span>© 2026 Heart Visuals · Minecraft 1.21.11</span>
+            </div>
+        </footer>
+    </div>
+
+    <section id="auth-screen" class="auth-screen hidden">
+        <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/winter_bg.webp" alt="" class="auth-bg-img" />
+        <div class="auth-bg-shade"></div>
+
+        <div class="auth-wrap">
+            <h2 class="auth-slogan">Время <em>сиять</em></h2>
+
+            <div class="auth-card">
+                <div class="auth-card-top">
+                    <span class="brand">
+                        <img src="https://tiecwaelzazrkomhgwbu.supabase.co/storage/v1/object/public/launcher/hero_logo.webp" alt="Heart" class="brand-logo" />
+                        <span>Heart</span>
+                    </span>
+                    <button id="auth-back-btn" class="auth-back">← Назад</button>
+                </div>
+
+                <div id="auth-forms-view">
+                    <form id="login-form" class="auth-form">
+                        <h1>С возвращением</h1>
+                        <p class="auth-sub">Войди, чтобы скачивать лаунчер и управлять профилем</p>
+
+                        <label class="field-label">Логин</label>
+                        <div class="input-box">
+                            <span class="input-ico">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <input type="text" id="login-ident" placeholder="Ник или почта" required />
+                        </div>
+
+                        <div class="field-head">
+                            <label class="field-label">Пароль</label>
+                            <a href="#faq" id="forgot-link" class="forgot-link">Забыли пароль?</a>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-ico">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </span>
+                            <input type="password" id="login-pass" placeholder="••••••••" required />
+                            <button type="button" class="eye-btn" data-toggle="login-pass" aria-label="Показать пароль">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+
+                        <div id="login-error" class="form-error hidden"></div>
+                        <button type="submit" class="btn btn-accent btn-full">Войти</button>
+
+                        <p class="auth-switch">Нет аккаунта? <button type="button" id="to-register-btn">Регистрация</button></p>
+                    </form>
+
+                    <form id="register-form" class="auth-form hidden">
+                        <h1>Создать аккаунт</h1>
+                        <p class="auth-sub">Пара полей — и можно заходить в игру через лаунчер Heart</p>
+
+                        <label class="field-label">Ник</label>
+                        <div class="input-box">
+                            <span class="input-ico">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <input type="text" id="reg-username" placeholder="Ник" minlength="3" maxlength="16" required />
+                        </div>
+
+                        <label class="field-label">Почта</label>
+                        <div class="input-box">
+                            <span class="input-ico">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </span>
+                            <input type="email" id="reg-email" placeholder="mail@example.com" required />
+                        </div>
+
+                        <label class="field-label">Пароль</label>
+                        <div class="input-box">
+                            <span class="input-ico">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </span>
+                            <input type="password" id="reg-pass" placeholder="••••••••" minlength="6" required />
+                            <button type="button" class="eye-btn" data-toggle="reg-pass" aria-label="Показать пароль">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+
+                        <div id="reg-error" class="form-error hidden"></div>
+                        <button type="submit" class="btn btn-accent btn-full">Зарегистрироваться</button>
+
+                        <p class="auth-switch">Уже есть аккаунт? <button type="button" id="to-login-btn">Войти</button></p>
+                    </form>
+                </div>
+
+                <div id="profile-view" class="hidden">
+                    <div class="profile-head">
+                        <img src="https://raw.githubusercontent.com/butkadeep-droid/Visuals/main/steve_rpc.png" alt="Avatar" class="profile-avatar" />
+                        <div>
+                            <h3 id="prof-username">Игрок</h3>
+                            <span id="prof-email" class="profile-email">user@example.com</span>
+                        </div>
+                        <span class="profile-badge">Активен</span>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-box"><span>Версия</span><strong>1.21.11 Fabric</strong></div>
+                        <div class="stat-box"><span>Профиль</span><strong id="prof-plan">Winter Visuals</strong></div>
+                    </div>
+                    <div class="profile-actions">
+                        <a id="prof-download-link" href="/Heart-Winter-Visuals.exe" download="Heart-Winter-Visuals.exe" class="btn btn-accent btn-full">Скачать лаунчер (.exe)</a>
+                        <button id="logout-btn" class="btn btn-ghost btn-full">Выйти из аккаунта</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="auth-quote">
+                «Лучший зимний визуал, FPS вообще не проседает»
+                <span>butka</span>
+            </p>
+        </div>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
